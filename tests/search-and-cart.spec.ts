@@ -1,11 +1,31 @@
 import { test, expect } from '@playwright/test';
+import { ProductsPage } from '../pages/ProductsPage';
 
-test('Search product and verify item in cart', async ({ page }) => {
-  await page.goto('https://automationexercise.com/');
-  await page.getByRole('link', { name: ' Products' }).click();
-  await page.getByRole('textbox', { name: 'Search Product' }).fill('top');
-  await page.locator('#submit_search').click();
-  await page.getByText('Add to cart').nth(3).click();
-  await page.getByRole('link', { name: 'View Cart' }).click();
-  await expect(page.getByRole('link', { name: 'Winter Top' })).toBeVisible();
+test.describe('E-Commerce Product Search & Cart Workflows (POM)', () => {
+  let productsPage: ProductsPage;
+
+  test.beforeEach(async ({ page }) => {
+    productsPage = new ProductsPage(page);
+    await productsPage.goto();
+  });
+
+  test('Positive: Search for a valid product and add it to the cart', async ({ page }) => {
+    await productsPage.searchForProduct('Blue Top');
+
+    const count = await productsPage.productCards.count();
+    expect(count).toBeGreaterThan(0);
+
+    await productsPage.addFirstProductToCart();
+    await expect(productsPage.viewCartLink).toBeVisible();
+
+    await productsPage.viewCartLink.click();
+    await expect(page).toHaveURL(/view_cart/);
+    await expect(page.locator('#cart_info_table')).toContainText('Blue Top');
+  });
+
+  test('Negative: Search for a non-existent product returns zero results', async () => {
+    await productsPage.searchForProduct('NonExistentQuantumGadget999');
+
+    await expect(productsPage.productCards).toHaveCount(0);
+  });
 });
