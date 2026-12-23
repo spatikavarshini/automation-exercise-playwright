@@ -16,19 +16,19 @@ export default defineConfig({
   },
 
   projects: [
+    // 1. Runs once to authenticate and save cookies/localStorage
+    {
+      name: 'setup',
+      testMatch: /.*\.setup\.ts/,
+    },
+    // 2. Runs your UI & API tests on Chromium using the saved session
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: 'playwright/.auth/user.json',
+      },
+      dependencies: ['setup'],
     },
-    /* Enable when running cross-browser suites (and install all browsers in CI):
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
-    */
   ],
 });
