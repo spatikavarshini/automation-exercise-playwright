@@ -2,7 +2,9 @@
 
 ![Playwright Tests](https://github.com/spatikavarshini/automation-exercise-playwright/actions/workflows/playwright.yml/badge.svg)
 
-An end-to-end Quality Assurance and Data Analytics project built around **Automation Exercise**, combining automated UI & API testing (Page Object Model, `storageState` auth reuse, network mocking, custom fixtures, and GitHub Actions CI) with backend SQL validation and Excel-based sales reporting.
+**[View Live Playwright HTML Test Report](https://spatikavarshini.github.io/automation-exercise-playwright/)**
+
+An end-to-end Quality Assurance and Data Analytics project built around **Automation Exercise**, combining automated UI & API testing (Page Object Model, `storageState` auth reuse, network mocking, custom fixtures, and GitHub Actions CI with automated GitHub Pages reporting) with backend SQL validation and Excel-based sales reporting.
 
 ---
 
@@ -12,7 +14,7 @@ An end-to-end Quality Assurance and Data Analytics project built around **Automa
 automation-exercise-playwright/
 ├── .github/
 │   └── workflows/
-│       └── playwright.yml                    # Automated CI/CD test runner (GitHub Secrets)
+│       └── playwright.yml                    # Automated CI/CD test runner & GitHub Pages deploy
 ├── fixtures/
 │   └── testFixtures.ts                       # Custom Playwright fixture injections
 ├── pages/
