@@ -2,7 +2,7 @@
 
 ![Playwright Tests](https://github.com/spatikavarshini/automation-exercise-playwright/actions/workflows/playwright.yml/badge.svg)
 
-An end-to-end Quality Assurance and Data Analytics project built around **Automation Exercise**, combining automated UI & API testing (Page Object Model + custom fixtures + GitHub Actions CI) with backend SQL validation and Excel-based sales reporting.
+An end-to-end Quality Assurance and Data Analytics project built around **Automation Exercise**, combining automated UI & API testing (Page Object Model, `storageState` auth reuse, network mocking, custom fixtures, and GitHub Actions CI) with backend SQL validation and Excel-based sales reporting.
 
 ---
 
@@ -12,15 +12,20 @@ An end-to-end Quality Assurance and Data Analytics project built around **Automa
 automation-exercise-playwright/
 ├── .github/
 │   └── workflows/
-│       └── playwright.yml                    # Automated CI/CD test runner
+│       └── playwright.yml                    # Automated CI/CD test runner (GitHub Secrets)
 ├── fixtures/
 │   └── testFixtures.ts                       # Custom Playwright fixture injections
 ├── pages/
 │   ├── CartPage.ts                           # Cart Page Object Model
+│   ├── LoginPage.ts                          # Login Page Object Model (auth flow)
 │   └── ProductsPage.ts                       # Products Page Object Model (locators & actions)
 ├── tests/
 │   ├── api/
 │   │   └── products-api.spec.ts              # REST API contract assertions
+│   ├── api-contract.spec.ts                  # API schema validation & negative testing (405, 400)
+│   ├── auth.setup.ts                         # Global authentication setup (storageState)
+│   ├── hybrid-search-validation.spec.ts      # Data-driven cross-layer API + UI validation
+│   ├── network-mocking.spec.ts               # Network interception & API mocking (page.route)
 │   └── search-and-cart.spec.ts               # Positive & negative Playwright UI test suite
 ├── sql-validation/
 │   └── retail_validation_queries.sql         # Relational schema, window functions & QA audits
